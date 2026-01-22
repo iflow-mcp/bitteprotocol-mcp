@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { FastMCP } from 'fastmcp';
 import { z } from 'zod';
 import { type PluginToolSpec, createToolFromPluginSpec } from './lib/bitte-plugins';
@@ -250,18 +251,7 @@ server.addTool({
   },
 });
 
-// Export a function to start the server
-export async function startServer(port = 3000) {
-  server.start({
-    transportType: 'sse',
-    sse: {
-      endpoint: '/sse',
-      port,
-    },
-  });
-  console.log(`Bitte AI MCP Proxy server is running on port ${port}`);
-  return server;
-}
-
-const port = process.env.PORT ? Number.parseInt(process.env.PORT, 10) : 3000;
-startServer(port);
+// Start the server with stdio transport
+server.start({
+  transportType: 'stdio',
+});
